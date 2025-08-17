@@ -1,0 +1,16 @@
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { PrismaClient } from 'generated/prisma';
+
+@Injectable()
+export class PrismaProvideerService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
+
+    onModuleDestroy() {
+        throw new Error("Method not implemented.");
+    }
+
+
+  async onModuleInit() {
+    await this.$connect();
+  }
+
+}

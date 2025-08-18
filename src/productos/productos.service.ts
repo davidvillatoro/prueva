@@ -59,14 +59,13 @@ export class ProductosService extends PrismaClient implements OnModuleInit {
 
 
   async findAll() {
-    const productos = await this.product.findMany();
+    const productos = await this.product.findMany({
+      include:{ 
+        Imagen: true
+      }
+    });
 
-    return {
-
-      productos: productos
-
-    }
-
+    return productos
   }
 
 
@@ -77,8 +76,8 @@ export class ProductosService extends PrismaClient implements OnModuleInit {
 
 
     const produt = await this.product.findFirst({
+      include: { Imagen: true },
       where: { idProduct: id },
-      include: { Imagen: true }
     })
 
     if (!produt) throw new NotFoundException(`el Personaje con el id  #${id} no fue encontrado `)
